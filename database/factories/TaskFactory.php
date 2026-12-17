@@ -16,9 +16,12 @@ class TaskFactory extends Factory
      * @return array<string, mixed>
      */
     public function definition(): array
-    {
-        return [
-            //
-        ];
-    }
+{
+    return [
+        'client_id' => \App\Models\Client::factory(),
+        'title' => fake()->sentence(4),
+        'due_date' => fake()->dateTimeBetween('-5 days', '+30 days'),
+        'is_done' => fake()->boolean(30),
+    ];
+}
 }

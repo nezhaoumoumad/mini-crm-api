@@ -16,9 +16,10 @@ class NoteFactory extends Factory
      * @return array<string, mixed>
      */
     public function definition(): array
-    {
-        return [
-            //
-        ];
-    }
+{
+    return [
+        'client_id' => \App\Models\Client::factory(),
+        'content' => fake()->paragraph(),
+    ];
+}
 }
