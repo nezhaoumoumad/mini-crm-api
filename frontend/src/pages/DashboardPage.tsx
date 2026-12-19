@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { getDashboard } from '../api';
 import type { Dashboard } from '../types';
 
@@ -16,23 +16,13 @@ export default function DashboardPage() {
       });
   }, [navigate]);
 
-  function logout() {
-    localStorage.removeItem('token');
-    navigate('/login');
-  }
-
   if (!data) {
     return <p className="container mt-5">Chargement...</p>;
   }
 
   return (
     <div className="container py-4">
-      <div className="d-flex justify-content-between align-items-center mb-4">
-        <h2>Tableau de bord</h2>
-        <button className="btn btn-outline-secondary" onClick={logout}>
-          Déconnexion
-        </button>
-      </div>
+      <h2 className="mb-4">Tableau de bord</h2>
 
       <div className="row g-3 mb-4">
         <StatCard label="Clients" value={data.clients_total} />
@@ -52,7 +42,10 @@ export default function DashboardPage() {
         {data.upcoming_tasks.map((task) => (
           <li key={task.id} className="list-group-item d-flex justify-content-between">
             <span>
-              {task.title} <small className="text-muted">— {task.client.name}</small>
+              {task.title}{' '}
+              <small className="text-muted">
+                — <Link to={`/clients/${task.client.id}`}>{task.client.name}</Link>
+              </small>
             </span>
             <span>{task.due_date ? task.due_date.slice(0, 10) : ''}</span>
           </li>
